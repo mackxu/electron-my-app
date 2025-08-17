@@ -29,12 +29,12 @@ ipcMain 设置一个主进程处理程序(在 HTML 文件加载**_之前_**完�
 ipcRenderer ipcRenderer.invoke 的函数来触发该处理程序(预处理脚本中)
 
 ```js
-// Renderer process
+// Renderer process 向主进程发送消息
 ipcRenderer.invoke('some-name', someArgument).then((result) => {
   // ...
 });
 
-// Main process
+// Main process 注册处理消息的程序
 ipcMain.handle('some-name', async (event, someArgument) => {
   const result = await doSomeWork(someArgument);
   return result;
@@ -68,3 +68,11 @@ ipcMain.handle('some-name', async (event, someArgument) => {
 ```
 
 ## mainWindow.webContents
+
+`mainWindow.webContents.send(消息名, 消息内容)` 向渲染进程发送消息
+
+```js
+ipcRenderer.on(消息名, (事件, 消息内容) => {
+  // 处理来自主进程的消息
+});
+```
