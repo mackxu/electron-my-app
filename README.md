@@ -41,6 +41,21 @@ ipcMain.handle('some-name', async (event, someArgument) => {
 });
 ```
 
+向主进程发送消息：
+
+1. 使用 `ipcRenderer.invoke` 方法 + `ipcMain.handle`
+2. 使用 `ipcRenderer.send` 方法 + `ipcMain.on`
+
+### mainWindow.webContents
+
+`mainWindow.webContents.send(消息名, 消息内容)` 向渲染进程发送消息
+
+```js
+ipcRenderer.on(消息名, (事件, 消息内容) => {
+  // 处理来自主进程的消息
+});
+```
+
 ## nativeTheme
 
 - shouldUseDarkColors
@@ -65,14 +80,4 @@ ipcMain.handle('some-name', async (event, someArgument) => {
     color: #fff;
   }
 }
-```
-
-## mainWindow.webContents
-
-`mainWindow.webContents.send(消息名, 消息内容)` 向渲染进程发送消息
-
-```js
-ipcRenderer.on(消息名, (事件, 消息内容) => {
-  // 处理来自主进程的消息
-});
 ```

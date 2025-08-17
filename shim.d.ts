@@ -9,6 +9,7 @@ declare global {
     };
     electron: {
       $on: (name: string, callback: (event: IpcRendererEvent, ...args: any[]) => void) => void;
+      startDrag: (filename: string) => void;
     };
   }
 }

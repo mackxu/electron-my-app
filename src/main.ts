@@ -3,6 +3,7 @@ import path from 'node:path';
 import started from 'electron-squirrel-startup';
 import { dockMenu } from './dock-menu';
 import { appMenu } from './app-menu';
+import { ondragstart } from './dragstart';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -15,6 +16,8 @@ ipcMain.handle('mainError', () => {
   nativeTheme.themeSource = 'dark';
   return Error('this is a err msg');
 });
+
+ondragstart();
 
 const createWindow = () => {
   // Create the browser window.

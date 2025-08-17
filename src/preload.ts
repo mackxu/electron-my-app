@@ -12,4 +12,8 @@ contextBridge.exposeInMainWorld('versions', {
 
 contextBridge.exposeInMainWorld('electron', {
   $on: (name: string, callback: (event: IpcRendererEvent, ...args: any[]) => void) => ipcRenderer.on(name, callback),
+  startDrag: (fileName: string) => {
+    console.log('ipcRenderer.send: ', fileName);
+    ipcRenderer.send('ondragstart', fileName);
+  },
 });

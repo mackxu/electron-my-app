@@ -37,3 +37,10 @@ let num = 0;
 window.electron.$on('update-counter', (_event, value) => {
   console.log(value, (num += value));
 });
+
+// 拖拽文件
+const dragEl = document.querySelector('#drag');
+dragEl.addEventListener('dragstart', (event) => {
+  // event.preventDefault();
+  window.electron.startDrag('drag-and-drop.md');
+});
