@@ -44,3 +44,8 @@ dragEl.addEventListener('dragstart', (event) => {
   // event.preventDefault();
   window.electron.startDrag('drag-and-drop.md');
 });
+
+// 在渲染进程中使用 Web Notifications API 显示
+document.querySelector('#notification').addEventListener('click', () => {
+  new Notification('请求成功', { body: '您的提交已处理' });
+});

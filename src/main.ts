@@ -4,6 +4,7 @@ import started from 'electron-squirrel-startup';
 import { dockMenu } from './dock-menu';
 import { appMenu } from './app-menu';
 import { ondragstart } from './dragstart';
+import { showAppError } from './show-notification';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -64,19 +65,24 @@ const createWindow = () => {
 // app.on('ready', createWindow);
 
 // 只运行一次，热更新会有问题
-app.whenReady().then(() => {
-  app.dock.setMenu(dockMenu);
+app
+  .whenReady()
+  .then(() => {
+    app.dock.setMenu(dockMenu);
 
-  // 全局快捷键
-  const shortcut = 'Alt+CommandOrControl+H';
-  globalShortcut.register(shortcut, () => {
-    console.log('Electron loves global shortcuts!');
+    // 全局快捷键
+    const shortcut = 'Alt+CommandOrControl+H';
+    globalShortcut.register(shortcut, () => {
+      console.log('Electron loves global shortcuts!');
 
-    globalShortcut.unregister(shortcut);
+      globalShortcut.unregister(shortcut);
+    });
+
+    createWindow();
+  })
+  .then(() => {
+    showAppError();
   });
-
-  createWindow();
-});
 
 // Quit when all windows are closed, except on macOS. There, it's common
 // for applications and their menu bar to stay active until the user quits
