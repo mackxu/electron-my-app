@@ -1,5 +1,32 @@
 # Electron App
 
+## 架构梳理
+
+[https://www.processon.com/view/643cc25b32880b0ae9672f10](https://www.processon.com/view/643cc25b32880b0ae9672f10)
+
+## 关键概念与流程：
+
+- 主进程 (Main Process) 与渲染进程 (Renderer Process)：
+
+访问原生 GUI API 通常必须在主进程中进行，因为主进程运行在 Node.js 环境中，拥有完整的操作系统访问权限。
+
+渲染进程（你的网页 UI）默认运行在受限的浏览器环境中（类似普通网页），不能直接调用原生模块或底层 Node.js API。
+
+- 进程间通信 (IPC - Inter-Process Communication)：
+
+当渲染进程需要触发一个原生 GUI 操作（如打开文件对话框）时，它通过 IPC (ipcRenderer.send) 向主进程发送消息。
+
+主进程 (ipcMain.on) 监听该消息，调用相应的原生 GUI API（如 dialog.showOpenDialog）。
+
+原生操作完成后，主进程通过 IPC (event.reply 或 webContents.send) 将结果（如选择的文件路径）发送回请求的渲染进程。
+
+渲染进程收到结果后，更新 Web UI 或进行后续处理。
+
+- 预加载脚本 (Preload Scripts)：  
+  用于安全地向渲染进程暴露特定的 Node.js 功能或主进程方法。  
+  它运行在渲染进程环境中，但早于网页内容加载，且能访问 Node.js API 和 DOM API。  
+  通过 contextBridge 模块，你可以有选择地将 IPC 方法或其他安全的方法暴露给渲染进程的 window 对象，避免渲染进程拥有完全 Node.js 访问权限带来的安全隐患。
+
 ## 预加载脚本
 
 将 Electron 的不同类型的进程桥接在一起
